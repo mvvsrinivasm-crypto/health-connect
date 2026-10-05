@@ -78,6 +78,26 @@ def create_app(config_name=None):
 
 
     # ---------------------
+    # Global CORS Handlers
+    # ---------------------
+    @app.before_request
+    def handle_options_preflight():
+        from flask import request
+        if request.method == 'OPTIONS':
+            return app.make_default_options_response()
+
+    @app.after_request
+    def add_cors_headers(response):
+        from flask import request
+        origin = request.headers.get('Origin')
+        if origin:
+            response.headers['Access-Control-Allow-Origin'] = origin
+            response.headers['Access-Control-Allow-Credentials'] = 'true'
+            response.headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization, X-Requested-With, Accept'
+            response.headers['Access-Control-Allow-Methods'] = 'GET, POST, PUT, DELETE, PATCH, OPTIONS'
+        return response
+
+    # ---------------------
     # Register CLI commands
     # ---------------------
     from .cli import seed_db_command
