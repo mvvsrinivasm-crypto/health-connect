@@ -30,7 +30,9 @@ def create_app(config_name=None):
         config_name = os.environ.get('APP_ENV', os.environ.get('FLASK_ENV', 'development'))
 
     app = Flask(__name__)
-    app.config.from_object(config_by_name[config_name])
+    config_target = config_by_name[config_name]
+    config_obj = config_target() if isinstance(config_target, type) else config_target
+    app.config.from_object(config_obj)
 
     # ---------------------
     # Configure logging

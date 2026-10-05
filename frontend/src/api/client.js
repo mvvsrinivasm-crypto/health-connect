@@ -8,8 +8,18 @@
 
 import axios from 'axios';
 
+const rawBaseURL = import.meta.env.VITE_API_BASE_URL;
+
+const baseURL = (() => {
+  if (!rawBaseURL) {
+    return '/api';
+  }
+  const trimmed = rawBaseURL.trim().replace(/\/+$/, '');
+  return trimmed.endsWith('/api') ? trimmed : `${trimmed}/api`;
+})();
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL,
   headers: {
     'Content-Type': 'application/json',
   },

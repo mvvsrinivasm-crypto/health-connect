@@ -67,7 +67,11 @@ class Config:
     JWT_HEADER_NAME = 'Authorization'
     JWT_HEADER_TYPE = 'Bearer'
     
-    CORS_ORIGINS = os.environ.get('CORS_ORIGINS', 'http://localhost:5173').split(',')
+    CORS_ORIGINS = [
+        origin.strip()
+        for origin in os.environ.get('CORS_ORIGINS', 'http://localhost:5173').split(',')
+        if origin.strip()
+    ]
     
     RATELIMIT_STORAGE_URI = os.environ.get('RATELIMIT_STORAGE_URI', 'memory://')
     RATELIMIT_DEFAULT = '200/hour'
@@ -98,9 +102,19 @@ class ProductionConfig(Config):
     SQLALCHEMY_ENGINE_OPTIONS = get_engine_options()
     
     def __init__(self):
-        if Config.SECRET_KEY in ['dev-secret-key-change-in-production', 'change-this...']:
+        insecure_keys = {
+            'dev-secret-key-change-in-production',
+            'change-this...',
+            'change-this-to-a-random-secret-key',
+        }
+        if Config.SECRET_KEY in insecure_keys or Config.SECRET_KEY.startswith('change-this'):
             raise ValueError("SECRET_KEY must be changed in production!")
-        if Config.JWT_SECRET_KEY in ['dev-jwt-secret-change-in-production', 'change-this...']:
+        insecure_jwt = {
+            'dev-jwt-secret-change-in-production',
+            'change-this...',
+            'change-this-to-a-different-random-secret-key',
+        }
+        if Config.JWT_SECRET_KEY in insecure_jwt or Config.JWT_SECRET_KEY.startswith('change-this'):
             raise ValueError("JWT_SECRET_KEY must be changed in production!")
 
 
