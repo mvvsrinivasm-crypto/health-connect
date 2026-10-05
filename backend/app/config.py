@@ -7,6 +7,7 @@ variables via the .env file or system environment.
 """
 
 import os
+import re
 from datetime import timedelta
 from dotenv import load_dotenv
 
@@ -69,12 +70,20 @@ class Config:
     
     raw_cors = os.environ.get('CORS_ORIGINS', '*').strip()
     if not raw_cors or raw_cors == '*':
-        CORS_ORIGINS = '*'
-    else:
         CORS_ORIGINS = [
+            re.compile(r'https://.*\.vercel\.app'),
+            re.compile(r'http://localhost:\d+'),
+            '*'
+        ]
+    else:
+        parsed_origins = [
             origin.strip().rstrip('/')
             for origin in raw_cors.split(',')
             if origin.strip()
+        ]
+        CORS_ORIGINS = parsed_origins + [
+            re.compile(r'https://.*\.vercel\.app'),
+            re.compile(r'http://localhost:\d+'),
         ]
     
     RATELIMIT_STORAGE_URI = os.environ.get('RATELIMIT_STORAGE_URI', 'memory://')
