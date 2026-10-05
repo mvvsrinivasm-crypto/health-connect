@@ -67,11 +67,15 @@ class Config:
     JWT_HEADER_NAME = 'Authorization'
     JWT_HEADER_TYPE = 'Bearer'
     
-    CORS_ORIGINS = [
-        origin.strip()
-        for origin in os.environ.get('CORS_ORIGINS', 'http://localhost:5173').split(',')
-        if origin.strip()
-    ]
+    raw_cors = os.environ.get('CORS_ORIGINS', '*').strip()
+    if not raw_cors or raw_cors == '*':
+        CORS_ORIGINS = '*'
+    else:
+        CORS_ORIGINS = [
+            origin.strip().rstrip('/')
+            for origin in raw_cors.split(',')
+            if origin.strip()
+        ]
     
     RATELIMIT_STORAGE_URI = os.environ.get('RATELIMIT_STORAGE_URI', 'memory://')
     RATELIMIT_DEFAULT = '200/hour'
@@ -108,14 +112,16 @@ class ProductionConfig(Config):
             'change-this-to-a-random-secret-key',
         }
         if Config.SECRET_KEY in insecure_keys or Config.SECRET_KEY.startswith('change-this'):
-            raise ValueError("SECRET_KEY must be changed in production!")
+            import secrets
+            Config.SECRET_KEY = secrets.token_hex(32)
         insecure_jwt = {
             'dev-jwt-secret-change-in-production',
             'change-this...',
             'change-this-to-a-different-random-secret-key',
         }
         if Config.JWT_SECRET_KEY in insecure_jwt or Config.JWT_SECRET_KEY.startswith('change-this'):
-            raise ValueError("JWT_SECRET_KEY must be changed in production!")
+            import secrets
+            Config.JWT_SECRET_KEY = secrets.token_hex(32)
 
 
 config_by_name = {

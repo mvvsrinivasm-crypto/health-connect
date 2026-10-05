@@ -13,11 +13,13 @@ from .models.user import User
 from .models.event import Event
 
 
-@click.command('seed')
-@with_appcontext
-def seed_db_command():
+def run_seed(quiet=False):
     """Seed initial demo data (Users + Health Camps)."""
     db.create_all()
+
+    def log(msg):
+        if not quiet:
+            click.echo(msg)
 
     # 1. Seed Admin
     admin_email = 'admin@healthconnect.org'
@@ -30,7 +32,7 @@ def seed_db_command():
         )
         admin.set_password('Admin@123')
         db.session.add(admin)
-        click.echo(f'Created Admin: {admin_email}')
+        log(f'Created Admin: {admin_email}')
 
     # 2. Seed Staff
     staff_members = [
@@ -47,7 +49,7 @@ def seed_db_command():
             )
             staff.set_password('Staff@123')
             db.session.add(staff)
-            click.echo(f'Created Staff: {email}')
+            log(f'Created Staff: {email}')
 
     # 3. Seed Patients
     patients = [
@@ -67,7 +69,7 @@ def seed_db_command():
             )
             patient.set_password('Patient@123')
             db.session.add(patient)
-            click.echo(f'Created Patient: {email}')
+            log(f'Created Patient: {email}')
 
     # 4. Seed Health Camp Events
     today = date.today()
@@ -114,7 +116,14 @@ def seed_db_command():
         if not Event.query.filter_by(title=camp_data['title']).first():
             event = Event(**camp_data)
             db.session.add(event)
-            click.echo(f'Created Event: {camp_data["title"]} ({camp_data["status"]})')
+            log(f'Created Event: {camp_data["title"]} ({camp_data["status"]})')
 
     db.session.commit()
-    click.echo('Database seed completed successfully.')
+    log('Database seed completed successfully.')
+
+
+@click.command('seed')
+@with_appcontext
+def seed_db_command():
+    """Seed initial demo data (Users + Health Camps)."""
+    run_seed(quiet=False)

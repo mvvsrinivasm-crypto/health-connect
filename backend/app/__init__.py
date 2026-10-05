@@ -49,7 +49,7 @@ def create_app(config_name=None):
     db.init_app(app)
     migrate.init_app(app, db)
     jwt.init_app(app)
-    cors.init_app(app, origins=app.config['CORS_ORIGINS'], supports_credentials=True)
+    cors.init_app(app, resources={r"/api/*": {"origins": app.config['CORS_ORIGINS']}}, supports_credentials=True)
     limiter.init_app(app)
 
     # ---------------------
@@ -104,6 +104,21 @@ def create_app(config_name=None):
     # ---------------------
     from .utils.db_utils import start_keepalive_thread
     start_keepalive_thread(app)
+
+    # ---------------------
+    # Auto DB Init & Seed
+    # ---------------------
+    if not app.config.get('TESTING'):
+        with app.app_context():
+            try:
+                db.create_all()
+                from .models.user import User
+                if User.query.first() is None:
+                    app.logger.info("Empty database detected. Auto-seeding initial demo accounts...")
+                    from .cli import run_seed
+                    run_seed(quiet=True)
+            except Exception as e:
+                app.logger.warning(f"Auto DB setup skipped: {e}")
 
     return app
 

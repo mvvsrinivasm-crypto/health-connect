@@ -10,6 +10,10 @@ import axios from 'axios';
 
 const rawBaseURL = import.meta.env.VITE_API_BASE_URL;
 
+if (import.meta.env.PROD && !rawBaseURL) {
+  console.warn('[HealthConnect] Warning: VITE_API_BASE_URL is not set in Vercel environment variables. API requests will default to relative /api paths.');
+}
+
 const baseURL = (() => {
   if (!rawBaseURL) {
     return '/api';
