@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * HealthConnect — Premium Healthcare Global CSS
+ */
+
+@layer base {
+  body {
+    background-color: #F3F8F6;
+    color: #16302B;
+    @apply font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: #16302B;
+    @apply font-heading font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Primary button — Emerald #0F8A5F, Hover #08704C */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-4 py-2.5
+           bg-[#0F8A5F] text-white font-semibold rounded-xl
+           hover:bg-[#08704C] focus:outline-none focus:ring-2
+           focus:ring-[#0F8A5F] focus:ring-offset-2
+           transition-all duration-150 ease-in-out
+           disabled:opacity-50 disabled:cursor-not-allowed
+           shadow-sm hover:shadow-md
+           min-h-touch min-w-touch;
+  }
+
+  /* Secondary button — White bg, #D8E8E2 border, #16302B text, Hover #E8F6EF */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-4 py-2.5
+           bg-white text-[#16302B] font-semibold rounded-xl
+           border border-[#D8E8E2]
+           hover:bg-[#E8F6EF] hover:border-[#0F8A5F] focus:outline-none focus:ring-2
+           focus:ring-[#0F8A5F] focus:ring-offset-2
+           transition-all duration-150 ease-in-out
+           disabled:opacity-50 disabled:cursor-not-allowed
+           shadow-sm
+           min-h-touch min-w-touch;
+  }
+
+  /* Danger button */
+  .btn-danger {
+    @apply inline-flex items-center justify-center px-4 py-2.5
+           bg-[#DC4C4C] text-white font-semibold rounded-xl
+           hover:bg-[#C53939] focus:outline-none focus:ring-2
+           focus:ring-[#DC4C4C] focus:ring-offset-2
+           transition-colors duration-150 ease-in-out
+           disabled:opacity-50 disabled:cursor-not-allowed
+           min-h-touch min-w-touch;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-white rounded-2xl border border-[#D8E8E2] shadow-card p-6;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-card-hover hover:border-[#A9D8C7] transition-all duration-200;
+  }
+
+}
+
+/* ─────────────────────────────────────────────────────────────
+ * Smooth Page Transitions & Navigation Progress Animations
+ * ───────────────────────────────────────────────────────────── */
+
+@keyframes pageFadeSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes routeProgress {
+  0% {
+    width: 0%;
+    opacity: 1;
+  }
+  60% {
+    width: 75%;
+    opacity: 1;
+  }
+  100% {
+    width: 100%;
+    opacity: 0;
+  }
+}
+
+.page-enter {
+  animation: pageFadeSlide 320ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
+  will-change: opacity, transform;
+}
+
+.animate-route-progress {
+  animation: routeProgress 450ms cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+/* Reduced motion preference: smooth subtle fade without jarring movement */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes pageFadeOnly {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  .page-enter {
+    animation: pageFadeOnly 280ms ease-out both !important;
+    transform: none !important;
+  }
+}
+

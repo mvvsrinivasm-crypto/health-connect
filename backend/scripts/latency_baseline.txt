@@ -1,0 +1,3 @@
+Measuring DB RTT...
+DB RTT: 300.60ms
+Login failed for admin@healthconnect.org

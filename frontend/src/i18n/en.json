@@ -1,0 +1,84 @@
+{
+  "app": {
+    "name": "HealthConnect",
+    "tagline": "Smart Community Healthcare & Personalized Wellness"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Try Again",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "search": "Search",
+    "back": "Back",
+    "next": "Next",
+    "submit": "Submit",
+    "confirm": "Confirm",
+    "close": "Close",
+    "yes": "Yes",
+    "no": "No",
+    "noData": "No data available",
+    "success": "Success",
+    "required": "This field is required"
+  },
+  "nav": {
+    "home": "Home",
+    "events": "Health Camps",
+    "token": "My Token",
+    "nutrition": "Nutrition",
+    "medicines": "Medicines",
+    "dashboard": "Dashboard",
+    "notifications": "Notifications",
+    "profile": "Profile",
+    "login": "Log In",
+    "register": "Register",
+    "logout": "Log Out",
+    "admin": "Admin",
+    "staff": "Staff"
+  },
+  "health": {
+    "status": "System Status",
+    "healthy": "All systems operational",
+    "degraded": "Some services are experiencing issues",
+    "apiConnected": "API Connected",
+    "apiDisconnected": "API Disconnected",
+    "dbConnected": "Database Connected",
+    "dbDisconnected": "Database Disconnected"
+  },
+  "home": {
+    "hero": {
+      "title": "Your Health, Simplified",
+      "subtitle": "Book health camps, track your vitals, get personalized nutrition plans, and manage your medications — all in one place.",
+      "cta": "Get Started"
+    },
+    "features": {
+      "camps": {
+        "title": "Health Camps",
+        "description": "Discover and book community health camps near you."
+      },
+      "queue": {
+        "title": "Live Queue",
+        "description": "Track your position in real-time. No more waiting in line."
+      },
+      "nutrition": {
+        "title": "Smart Nutrition",
+        "description": "AI-powered personalized meal plans based on your health profile."
+      },
+      "medicines": {
+        "title": "Medicine Reminders",
+        "description": "Never miss a dose with smart medication tracking."
+      }
+    }
+  },
+  "errors": {
+    "network": "Unable to connect to the server. Please check your connection.",
+    "unauthorized": "Please log in to continue.",
+    "forbidden": "You do not have permission to access this resource.",
+    "notFound": "The requested page was not found.",
+    "server": "An unexpected error occurred. Please try again later.",
+    "validation": "Please check your input and try again."
+  }
+}
